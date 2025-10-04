@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alyans - Düğün</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loading-logo">
+        <div class="logo-box">
+          <div class="logo-title">ALYANS</div>
+          <div class="logo-subtitle">WEDDING</div>
+        </div>
+        <div class="loading-progress">
+          <div class="loading-bar"></div>
+          <div class="loading-text">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="#anasayfa" class="logo" aria-label="Alyans Ana Sayfa">
+          <div class="logo-box">
+            <div class="logo-title">ALYANS</div>
+            <div class="logo-subtitle">WEDDING</div>
+          </div>
+        </a>
+        <nav class="main-nav" role="navigation" aria-label="Ana menü">
+          <a href="#anasayfa">Anasayfa</a>
+          <a href="#kurumsal">Kurumsal</a>
+          <a href="#hizmetlerimiz">Hizmetlerimiz</a>
+          <a href="#medya">Medya</a>
+          <a href="#iletisim">İletişim</a>
+        </nav>
+        <button class="btn cta teklif js-open-modal" type="button" aria-haspopup="dialog" aria-controls="teklifModal">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>TEKLİF AL</span>
+        </button>
+        <a class="btn cta contact" href="tel:+902626460000" aria-label="Telefonla Ara">
+          <i data-lucide="phone" aria-hidden="true"></i>
+          <span>+90 262 646 00 00</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Sabit arka plan video -->
+    <div class="video-bg" aria-hidden="true">
+      <video id="bg-video" class="video" autoplay muted loop playsinline>
+        <source src="https://raw.githubusercontent.com/hisarklj-boop/hisarklj/main/alyans.mp4" type="video/mp4" />
+      </video>
+      <div class="video-overlay"></div>
+    </div>
+
+    <main id="anasayfa" class="main" role="main">
+      <!-- Kahraman slider -->
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="container">
+          <div class="slider">
+            <div class="slide is-active">
+              <h1>Rüyalarınızı Gerçeğe Dönüştürüyoruz</h1>
+              <h3>Her detayda mükemmellik,<br>her anında büyü yaşayacaksınız.</h3>
+            </div>
+          </div>
+          <div class="promo-card">
+            <div class="promo-image">
+              <img src="https://images.unsplash.com/photo-1550005809-91ad75fb315f?q=80&w=400&h=250&auto=format&fit=crop" alt="Tanıtım Filmi" />
+              <div class="play-btn">
+                <i data-lucide="play"></i>
+              </div>
+            </div>
+            <div class="promo-content">
+              <h4>Tanıtım Film</h4>
+              <p>Hayalinizdeki düğünü gerçeğe dönüştürüyoruz</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Teklif Al Modal (Tam Sayfa Sihirbaz) -->
+    <div class="modal" id="teklifModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+      <div class="modal-backdrop js-close-modal" data-dismiss="modal"></div>
+      <div class="modal-dialog fullscreen" role="document">
+        <button class="modal-close js-close-modal" aria-label="Kapat">×</button>
+        <section class="wizard" aria-live="polite">
+          <div class="wizard-progress">
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="progress-steps">
+              <span class="progress-step active">1</span>
+              <span class="progress-step">2</span>
+              <span class="progress-step">3</span>
+              <span class="progress-step">4</span>
+            </div>
+          </div>
+          <div class="wizard-inner">
+            <div class="wizard-step is-active" data-step="1">
+              <h2 id="modalTitle" data-step="1/4">Hoş Geldiniz</h2>
+              <p class="step-desc">Sizinle tanışmak için sabırsızlanıyoruz</p>
+              <label class="field">
+                <span>Ad Soyad</span>
+                <input class="input-underline" type="text" name="fullName" placeholder="" autocomplete="name" required />
+              </label>
+              <div class="wizard-actions">
+                <button class="btn wizard-next" type="button">Devam</button>
+              </div>
+            </div>
+            <div class="wizard-step" data-step="2">
+              <h2 data-step="2/4">Özel Gününüz</h2>
+              <p class="step-desc">Hayalinizdeki düğün için tarih seçelim</p>
+              <label class="field">
+                <span>Etkinlik Tarihi</span>
+                <input class="input-underline" type="date" name="eventDate" />
+              </label>
+              <div class="wizard-actions">
+                <button class="btn wizard-next" type="button">Devam</button>
+              </div>
+            </div>
+            <div class="wizard-step" data-step="3">
+              <h2 data-step="3/4">Hizmetlerimiz</h2>
+              <p class="step-desc">Size özel paketinizi oluşturalım</p>
+              <div class="checks">
+                <label>
+                  <input type="checkbox" name="services" value="Drone çekim" />
+                  <i data-lucide="video" class="check-icon"></i>
+                  <span>Drone Çekim</span>
+                </label>
+                <label>
+                  <input type="checkbox" name="services" value="Nişan organizasyonu" />
+                  <i data-lucide="heart-handshake" class="check-icon"></i>
+                  <span>Nişan Organizasyonu</span>
+                </label>
+                <label>
+                  <input type="checkbox" name="services" value="Kına gecesi" />
+                  <i data-lucide="music" class="check-icon"></i>
+                  <span>Kına Gecesi</span>
+                </label>
+                <label>
+                  <input type="checkbox" name="services" value="Gelin & Damat hazırlık" />
+                  <i data-lucide="sparkles" class="check-icon"></i>
+                  <span>Gelin & Damat Hazırlık</span>
+                </label>
+                <label>
+                  <input type="checkbox" name="services" value="Salon dekorasyonu" />
+                  <i data-lucide="flower-2" class="check-icon"></i>
+                  <span>Salon Dekorasyonu</span>
+                </label>
+                <label>
+                  <input type="checkbox" name="services" value="Fotoğraf & Video" />
+                  <i data-lucide="camera" class="check-icon"></i>
+                  <span>Fotoğraf & Video</span>
+                </label>
+              </div>
+              <div class="wizard-actions">
+                <button class="btn wizard-next" type="button">Devam</button>
+              </div>
+            </div>
+            <div class="wizard-step" data-step="4">
+              <h2 data-step="4/4">Talebiniz Alındı</h2>
+              <p class="step-desc">En kısa sürede sizinle iletişime geçeceğiz</p>
+              <div class="summary-card">
+                <ul id="wizardSummary" class="summary"></ul>
+              </div>
+              <div class="wizard-actions">
+                <button class="btn js-close-modal" type="button">Tamamla</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <aside class="wizard-aside" aria-hidden="true"></aside>
+      </div>
+    </div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
